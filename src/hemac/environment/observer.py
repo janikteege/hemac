@@ -80,13 +80,12 @@ class Observer(BaseAgent):
     def draw(self, screen):
         """Draw observer."""
         # draw observer
-        previous_pos = self.rect.center
         self.img = pygame.transform.rotate(
             self.base_img, self.orientation * 180 / np.pi - 45
         )  # offset by 45 deg because of source image
-        self.rect = self.img.get_rect()
-        self.rect.center = previous_pos
-        screen.blit(self.img, self.rect)
+        # use a draw rect, not replace the simulation rect.
+        draw_rect = self.img.get_rect(center=self.rect.center)
+        screen.blit(self.img, draw_rect)
         self.sensor.draw_sensor(screen)
 
     def update(self, area, world, action):

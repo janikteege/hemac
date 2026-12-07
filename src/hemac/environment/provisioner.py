@@ -135,13 +135,11 @@ class Provisioner(BaseAgent):
     def draw(self, screen):
         """Draw Provisioner."""
         # draw Provisioner UI representation (not necessary accurate to real Provisioner dimensions)
-        previous_pos = self.rect.center
         self.img = pygame.transform.rotate(
             self.base_img, self.orientation * 180 / np.pi + 90
         )  # rotate because of source image
-        self.rect = self.img.get_rect()
-        self.rect.center = previous_pos
-        screen.blit(self.img, self.rect)
+        draw_rect = self.img.get_rect(center=self.rect.center)
+        screen.blit(self.img, draw_rect)
         self.sensor.draw_sensor(screen)
 
     def update(self, area, world, action):
