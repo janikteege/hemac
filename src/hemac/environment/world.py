@@ -31,7 +31,7 @@ class World(pygame.sprite.Sprite):
             pygame.image.load(f"{os.path.dirname(__file__)}/img/world_forest.jpg"), self.area.size
         )
         self.spawn_max_tries = 10000
-        self.obstacles = []
+        self.obstacles: list[pygame.Rect] = []
         self.base = pygame.Rect(0, 0, 100, 100)
         self.search_area = search_area
         self.geofence_area = [world_ref_to_game_ref(coords, self.area) for coords in geofence_area]
