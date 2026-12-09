@@ -469,7 +469,10 @@ class Drone(BaseAgent):
 
         # --- Find closest point on each obstacle ---
         for obstacle in obstacles:
-            closest_x, closest_y = obstacle.clamp(pygame.Rect(px, py, 0, 0)).topleft  # Closest point on rect
+            closest_x = max(obstacle.left, min(px, obstacle.right))
+            closest_y = max(obstacle.top, min(py, obstacle.bottom))
+            # was this a bug??
+            # closest_x, closest_y = obstacle.clamp(pygame.Rect(px, py, 0, 0)).topleft  # Closest point on rect
             distance = np.hypot(closest_x - px, closest_y - py)
 
             if distance < self.sensing_range:
